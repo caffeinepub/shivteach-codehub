@@ -1,0 +1,210 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "General Sans";
+    --font-body: "Inter";
+    --font-mono: "Geist Mono";
+    --radius: 0.75rem;
+
+    --background: 0.98 0 0;
+    --foreground: 0.12 0 0;
+    --card: 1.0 0 0;
+    --card-foreground: 0.12 0 0;
+    --popover: 1.0 0 0;
+    --popover-foreground: 0.12 0 0;
+
+    --primary: 0.58 0.14 172;
+    --primary-foreground: 0.99 0 0;
+
+    --secondary: 0.94 0.02 190;
+    --secondary-foreground: 0.18 0 0;
+    --muted: 0.92 0 0;
+    --muted-foreground: 0.48 0 0;
+
+    --accent: 0.65 0.17 172;
+    --accent-foreground: 0.99 0 0;
+
+    --destructive: 0.56 0.21 25;
+    --destructive-foreground: 0.99 0 0;
+
+    --border: 0.88 0 0;
+    --input: 0.92 0.01 190;
+    --ring: 0.65 0.17 172;
+
+    --chart-1: 0.65 0.17 172;
+    --chart-2: 0.58 0.14 172;
+    --chart-3: 0.7 0.18 162;
+    --chart-4: 0.62 0.21 32;
+    --chart-5: 0.55 0.21 25;
+
+    --sidebar: 0.98 0 0;
+    --sidebar-foreground: 0.12 0 0;
+    --sidebar-primary: 0.65 0.17 172;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.92 0 0;
+    --sidebar-accent-foreground: 0.25 0 0;
+    --sidebar-border: 0.88 0 0;
+    --sidebar-ring: 0.65 0.17 172;
+  }
+
+  .dark {
+    --background: 0.12 0 0;
+    --foreground: 0.94 0 0;
+    --card: 0.16 0 0;
+    --card-foreground: 0.94 0 0;
+    --popover: 0.19 0 0;
+    --popover-foreground: 0.94 0 0;
+
+    --primary: 0.72 0.18 172;
+    --primary-foreground: 0.12 0 0;
+
+    --secondary: 0.19 0 0;
+    --secondary-foreground: 0.85 0 0;
+    --muted: 0.19 0 0;
+    --muted-foreground: 0.52 0 0;
+
+    --accent: 0.72 0.18 172;
+    --accent-foreground: 0.12 0 0;
+
+    --destructive: 0.62 0.24 25;
+    --destructive-foreground: 0.12 0 0;
+
+    --border: 0.24 0 0;
+    --input: 0.19 0.01 190;
+    --ring: 0.72 0.18 172;
+
+    --chart-1: 0.72 0.18 172;
+    --chart-2: 0.65 0.17 172;
+    --chart-3: 0.78 0.2 162;
+    --chart-4: 0.68 0.22 32;
+    --chart-5: 0.62 0.24 25;
+
+    --sidebar: 0.16 0 0;
+    --sidebar-foreground: 0.94 0 0;
+    --sidebar-primary: 0.72 0.18 172;
+    --sidebar-primary-foreground: 0.12 0 0;
+    --sidebar-accent: 0.19 0 0;
+    --sidebar-accent-foreground: 0.85 0 0;
+    --sidebar-border: 0.24 0 0;
+    --sidebar-ring: 0.72 0.18 172;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark light;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .shadow-card {
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.04);
+  }
+
+  .dark .shadow-card {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.24);
+  }
+
+  .shadow-elevated {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+
+  .dark .shadow-elevated {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+
+  .font-display {
+    font-family: var(--font-display), "General Sans", system-ui, sans-serif;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono), "Geist Mono", "Fira Code", monospace;
+  }
+
+  .safe-area-inset-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.25s ease both;
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.3s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-slide-up,
+    .animate-fade-in,
+    .animate-slide-in-right {
+      animation: none;
+    }
+    .transition-smooth {
+      transition: none;
+    }
+  }
+}

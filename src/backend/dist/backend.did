@@ -1,0 +1,221 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type UserWithRole = 
+ record {
+   id: UserId;
+   joinedAt: Timestamp;
+   name: text;
+   role: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfileInput = 
+ record {
+   avatarUrl: text;
+   bio: text;
+   name: text;
+ };
+type UserProfile = 
+ record {
+   avatarUrl: text;
+   bio: text;
+   id: UserId;
+   joinedAt: Timestamp;
+   name: text;
+ };
+type UserId = principal;
+type UpdateBlogRequest = 
+ record {
+   content: text;
+   coverImageUrl: text;
+   id: BlogId;
+   tags: vec text;
+   title: text;
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type Timestamp = int;
+type TestCase = 
+ record {
+   expectedOutput: text;
+   input: text;
+ };
+type SubmitCodeRequest = 
+ record {
+   code: text;
+   language: Language;
+   problemId: ProblemId;
+ };
+type SubmissionStatus = 
+ variant {
+   accepted;
+   compilationError;
+   timeLimitExceeded;
+   wrongAnswer;
+ };
+type SubmissionId = nat;
+type Submission = 
+ record {
+   code: text;
+   id: SubmissionId;
+   language: Language;
+   passedTestCases: nat;
+   problemId: ProblemId;
+   status: SubmissionStatus;
+   submittedAt: Timestamp;
+   totalTestCases: nat;
+   userId: UserId;
+ };
+type RunCodeResult = 
+ record {
+   output: text;
+   passed: bool;
+ };
+type RunCodeRequest = 
+ record {
+   code: text;
+   language: Language;
+   problemId: ProblemId;
+ };
+type ProblemSummary = 
+ record {
+   difficulty: Difficulty;
+   id: ProblemId;
+   tags: vec text;
+   title: text;
+ };
+type ProblemId = nat;
+type Problem = 
+ record {
+   createdAt: Timestamp;
+   createdBy: UserId;
+   description: text;
+   difficulty: Difficulty;
+   id: ProblemId;
+   tags: vec text;
+   testCases: vec TestCase;
+   title: text;
+ };
+type Language = 
+ variant {
+   cpp;
+   java;
+   javascript;
+   python;
+ };
+type ExplainCodeResponse = record {explanation: text;};
+type ExplainCodeRequest = 
+ record {
+   code: text;
+   language: Language;
+   question: opt text;
+ };
+type Difficulty = 
+ variant {
+   easy;
+   hard;
+   medium;
+ };
+type CreateProblemRequest = 
+ record {
+   description: text;
+   difficulty: Difficulty;
+   tags: vec text;
+   testCases: vec TestCase;
+   title: text;
+ };
+type CreateBlogRequest = 
+ record {
+   content: text;
+   coverImageUrl: text;
+   tags: vec text;
+   title: text;
+ };
+type BlogSummary = 
+ record {
+   authorId: UserId;
+   authorName: text;
+   coverImageUrl: text;
+   createdAt: Timestamp;
+   id: BlogId;
+   likeCount: nat;
+   published: bool;
+   tags: vec text;
+   title: text;
+ };
+type BlogPost = 
+ record {
+   authorId: UserId;
+   authorName: text;
+   bookmarkedBy: vec UserId;
+   content: text;
+   coverImageUrl: text;
+   createdAt: Timestamp;
+   id: BlogId;
+   likedBy: vec UserId;
+   published: bool;
+   tags: vec text;
+   title: text;
+   updatedAt: Timestamp;
+ };
+type BlogId = nat;
+type AdminStats = 
+ record {
+   totalBlogs: nat;
+   totalProblems: nat;
+   totalSubmissions: nat;
+   totalUsers: nat;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  bookmarkBlog: (id: BlogId) -> ();
+  changeUserRole: (userId: UserId, role: text) -> ();
+  createBlog: (req: CreateBlogRequest) -> (BlogPost);
+  createProblem: (req: CreateProblemRequest) -> (Problem);
+  explainCode: (req: ExplainCodeRequest) -> (ExplainCodeResponse);
+  getAdminStats: () -> (AdminStats) query;
+  getAllSubmissions: () -> (vec Submission) query;
+  getBlog: (id: BlogId) -> (opt BlogPost) query;
+  getBookmarkedBlogs: () -> (vec BlogSummary) query;
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getProblem: (id: ProblemId) -> (opt Problem) query;
+  getSubmissionHistory: (problemId: ProblemId) -> (vec Submission) query;
+  getUserProfile: (userId: UserId) -> (opt UserProfile) query;
+  isCallerAdmin: () -> (bool) query;
+  likeBlog: (id: BlogId) -> ();
+  listAllBlogsAdmin: () -> (vec BlogSummary) query;
+  listAllUsers: () -> (vec UserWithRole) query;
+  listBlogs: () -> (vec BlogSummary) query;
+  listProblems: (difficulty: opt Difficulty, tag: opt text) ->
+   (vec ProblemSummary) query;
+  publishBlog: (id: BlogId, publish: bool) -> ();
+  runCode: (req: RunCodeRequest) -> (RunCodeResult);
+  saveCallerUserProfile: (input: UserProfileInput) -> (UserProfile);
+  submitCode: (req: SubmitCodeRequest) -> (Submission);
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  updateBlog: (req: UpdateBlogRequest) -> (BlogPost);
+}

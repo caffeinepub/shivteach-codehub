@@ -1,0 +1,27 @@
+{
+  "overview": "ShivTeach CodeHub is an AI-powered, full-stack SaaS platform for coding practice and blogging, built natively on the Internet Computer. It combines LeetCode-style problem solving with GeeksforGeeks-style blog articles, featuring three role levels (Admin, Author, User), an in-browser code editor, AI-powered code explanations, and an iOS-inspired mobile-first UI.",
+  "features": [
+    "Coding problems with Easy/Medium/Hard filters and topic tags",
+    "In-browser code editor (C++, Java, Python, JavaScript) with run/submit",
+    "Simulated test case matching and submission history",
+    "AI Explain Code button (OpenAI/Gemini)",
+    "Blog system with markdown articles, cover images, likes, and bookmarks",
+    "Three-role access (Admin, Author, User) via Internet Identity",
+    "Admin dashboard with platform stats and inline role management",
+    "Author panel for creating and publishing problems/blogs",
+    "User profile with activity stats and bookmark collection",
+    "iOS-inspired mobile-first UI with Dark/Light/System theme toggle"
+  ],
+  "category": "education",
+  "tags": [
+    "coding",
+    "education",
+    "blog",
+    "icp",
+    "ai",
+    "saas",
+    "practice",
+    "admin"
+  ],
+  "last_updated": "2026-04-09T09:49:54.126Z"
+}
